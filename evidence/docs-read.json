@@ -1,0 +1,31 @@
+{
+ "read_on": "2026-12-22",
+ "note": "sizes and hashes of the pages read; the pages themselves are Vercel's and are not copied here",
+ "pages": [
+  {
+   "url": "https://vercel.com/get-started.md",
+   "bytes": 10283,
+   "sha256": "08add49281e405dcbb23644cc136dc1a7e25aa5caa163181c3a9a5930b454285"
+  },
+  {
+   "url": "https://vercel.com/docs/deployments/claim-deployments.md",
+   "bytes": 5573,
+   "sha256": "9163d76249b782f0c931c8fbac314f23880ebb71286d94053915c027fb96be1e"
+  },
+  {
+   "url": "https://vercel.com/docs/cli/agent.md",
+   "bytes": 3701,
+   "sha256": "053419983f4e5a24e1e1ca99e41be634ae1f352d3d0fabef7401b78d9f4f4e67"
+  },
+  {
+   "url": "https://vercel.com/docs/deployments/deploy-without-logging-in.md",
+   "bytes": 5648,
+   "sha256": "baee5810f0e215bae37fc257e07f2e87b62044ab08ac97c514b03693880230e0"
+  },
+  {
+   "url": "https://vercel.com/docs/cli/deploy.md",
+   "bytes": 21275,
+   "sha256": "0ff67f67c049646c0dfbc450f80f5e030d3b9a69586bffad132971a541bad312"
+  }
+ ]
+}
