@@ -66,3 +66,5 @@ footer{max-width:var(--max);margin:0 auto;padding:30px 20px 60px;color:var(--mut
 .reveal{opacity:1;transform:none}}
 @media (max-width:420px){body{font-size:15.5px}.stat{font-size:2rem}main{padding:6px 14px 60px}header.top{padding:16px 14px 0}}
 
+
+th{white-space:nowrap}

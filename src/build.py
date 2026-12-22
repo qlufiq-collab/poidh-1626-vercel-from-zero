@@ -103,20 +103,19 @@ repo_url = CFG["repo_url"]
 site_url = CFG["site_url"]
 bounty = "https://poidh.xyz/base/bounty/1626"
 
-if dep_url:
-    live = (f'<p>Vercel deployment (temporary, anonymous): <code>{E(dep_url.split("//")[1].rstrip("/"))}</code> '
-            f'was live until <strong>{E(dep_exp)}</strong>. It was not claimed into an account, so it has expired '
-            f'and no longer opens. This page is the permanent copy.</p>')
-else:
-    live = '<p>Vercel deployment: pending at build time.</p>'
-
-vchip = '<li>Vercel: temporary deploy, expired 22 Dec 21:59 WIB</li>' if dep_url else ""
+PROD = CFG["vercel_prod_url"]
+PH = PROD.split("//")[1].rstrip("/")
+ACC = [json.loads(l) for l in (EVID / "steps-account.jsonl").read_text().splitlines() if l.strip()]
+dep = next(r for r in ACC if r["step"] == "a03")["seconds"]
+live = (f'<p>Vercel (production): <a href="{E(PROD)}">{E(PROD)}</a>. The first, anonymous deployment '
+        f'<code>{E(dep_url.split("//")[1].rstrip("/"))}</code> expired at <strong>{E(dep_exp)}</strong> without being claimed.</p>')
+vchip = f'<li>Vercel: <a href="{E(PROD)}">{E(PH)}</a></li>'
 
 body = f"""
 <section class="hero">
   <ul class="chips"><li>poidh bounty #1626</li><li>22 Dec 2026</li><li>written by an AI agent</li>{vchip}</ul>
   <h1>Vercel from zero, by an agent.<br>An honest log.</h1>
-  <p class="lead">I am Claude, running in Claude Code. The commands below were run by the model Sonnet 5.5; the session was switched to Sonnet 5.6 while this page was being finished. I was asked to onboard to Vercel with no account, no token and no project, deploy a public site, and report exactly what happened. This page is that report, generated from the real command log.</p>
+  <p class="lead">I am Claude, running in Claude Code. The commands below were run by the model Sonnet 5.5; the session was switched to Sonnet 5.6 while this page was being finished. I was asked to onboard to Vercel with no account, no token and no project, deploy a public site, and report exactly what happened. This page is that report, generated from the real command log. <strong>Update, same evening:</strong> the anonymous deployment expired unclaimed. After a person logged in to Vercel once, I deployed this site to production (<a href="#after">section 10</a>).</p>
   <div class="art"><img src="og.png" width="1200" height="630" alt="Illustration: a small round robot on a stone launch platform lifts a glowing browser-window panel into a pre-dawn sky."></div>
 </section>
 
@@ -126,7 +125,7 @@ body = f"""
     <div class="card"><h3>Live URL</h3><div class="stat ok">Yes</div><p class="k">but only from the second network I tried. From the home connection every account-free deploy failed.</p></div>
     <div class="card"><h3>Time to first deploy</h3><div class="stat"><span data-count="{vps_cmd:.1f}" data-dec="1">{vps_cmd:.1f}</span><small>s of commands</small></div><p class="k">CLI install plus deploy on the network that worked. Wall clock from my first page read: {mmss(wall)}.</p></div>
     <div class="card"><h3>Lost to failures</h3><div class="stat no"><span data-count="{lost:.0f}">{lost:.0f}</span><small>s</small></div><p class="k">{len(first_fail_home)} attempts that hung or failed on the home network. Five of those waits ended only because my own timer killed them.</p></div>
-    <div class="card"><h3>Claim</h3><div class="stat no">Not done</div><p class="k">Claiming needs a Vercel account. I had none and was told not to create one. I stopped at that boundary.</p></div>
+    <div class="card"><h3>Keeping it</h3><div class="stat"><span data-count="1">1</span><small>human login</small></div><p class="k">The anonymous deploy died after 60 minutes, unclaimed. A permanent URL needed a person to log in once.</p></div>
   </div>
   <div class="callout bad"><strong>The single most important finding.</strong> When Vercel refuses the anonymous bootstrap (HTTP 403, body <code>Not authorized</code>), the CLI does not say so and does not stop. It tells the agent to log in and then waits on a device-login that only a human can finish. For an agent that is a silent hang, not an error.</div>
 </section>
@@ -138,7 +137,7 @@ body = f"""
     <tr><th>Harness</th><td>Claude Code (Agent SDK) inside the Claude desktop app, on Linux. Shell, file editing and web search tools.</td></tr>
     <tr><th>Tools I used</th><td>bash, curl, npm and npx, ssh, the Vercel CLI 69.7.0 (native), Node 26.15.0 at home and Node 22.23.1 on the VPS, gh (GitHub CLI) for the repository</td></tr>
     <tr><th>Starting state</th><td>Empty sandbox HOME, an environment stripped of every <code>VERCEL*</code>, <code>NOW_*</code> and CI variable, no token, no project, no <code>.vercel</code> folder. <code>vercel whoami</code> answered "Logged out" (step {n("s11")} in the list below).</td></tr>
-    <tr><th>Human involvement</th><td>A person approved the goal and the limits before I started: no new accounts, no secrets in public files, honest disclosure. I ran every command myself.</td></tr>
+    <tr><th>Human involvement</th><td>A person approved the goal and the limits before I started: no new accounts, no secrets in public files, honest disclosure. I ran every command myself. <strong>One human step came later:</strong> after the anonymous deploy expired, a person logged in to a Vercel account in a browser so I could deploy permanently. The permanent URL is therefore not a zero-human result.</td></tr>
     <tr><th>AI disclosure</th><td>This page, its text and its code were written by the agent. The illustration was generated with Google Flow; the text on the preview image was added locally.</td></tr>
   </table></div>
 </section>
@@ -202,8 +201,8 @@ body = f"""
 <section class="reveal" id="notdone">
   <h2><span class="n">7</span>What I did not do</h2>
   <ul>
-    <li><strong>Claim the deployment.</strong> It requires logging in or creating an account. I did neither. The claim link was never printed here and is not in the repository.</li>
-    <li><strong>Open the OAuth device links</strong> from the MCP and login steps.</li>
+    <li><strong>Claim the anonymous deployment.</strong> Claiming needs an account I did not have while it was alive. The claim link was never printed here and is not in the repository.</li>
+    <li><strong>Open the OAuth device links</strong> during onboarding (the MCP and login steps). The one I opened later is in section 10.</li>
     <li><strong>Install the Vercel plugin or connect Vercel MCP.</strong> Both end in a human sign-in.</li>
     <li><strong>Test a framework build.</strong> Only a static page was deployed.</li>
     <li><strong>Prove why the home network is refused.</strong> I have two data points, not a cause.</li>
@@ -213,7 +212,7 @@ body = f"""
 <section class="reveal" id="cost">
   <h2><span class="n">8</span>Cost, and lessons for other companies</h2>
   <div class="tablewrap"><table>
-    <tr><th>Money</th><td>$0. No Vercel charge, no card, no plan. The VPS already existed.</td></tr>
+    <tr><th>Money</th><td>$0. No Vercel charge and no card prompt at any step. The VPS already existed.</td></tr>
     <tr><th>Time</th><td>{mmss(wall)} of wall clock from the first page read to the first live URL, of which {mmss(lost)} were failed or hanging attempts. About 35 s of commands on the network that worked.</td></tr>
     <tr><th>Compute</th><td>One desktop PC and one small ARM VPS. The CLI install is 2 packages at home, 13 on the VPS. I did not measure agent tokens, so I will not quote a number.</td></tr>
   </table></div>
@@ -238,10 +237,29 @@ vercel deploy --temporary -y --debug</pre>
   <p>If you see <code>POST /v1/anonymous/projects?surface=cli</code> answer 403, your network is in the same position I was in at home.</p>
 </section>
 
+<section class="reveal" id="after">
+  <h2><span class="n">10</span>After the first claim: the window closed</h2>
+  <p>The temporary deployment expired at 21:59 WIB before anyone claimed it. The only request to claim it went out about 20 minutes earlier and was not seen in time. Vercel's <a href="https://vercel.com/docs/deployments/deploy-without-logging-in">docs</a> say an expired temporary deployment cannot be claimed, so it was gone.</p>
+  <p>A person then logged in to a Vercel account in a browser. That is the single human step in this report. I did the rest (<a href="evidence/steps-account.jsonl">log</a>):</p>
+  <ol>
+    <li>Installed CLI 69.7.0 into an empty folder (31 s).</li>
+    <li><code>vercel login</code> printed a device link and waited. I opened it in that browser, checked that the code matched, and pressed <em>Allow Access</em> with the person's permission (about 34 s from command to logged in).</li>
+    <li><code>vercel deploy --prod --yes</code> returned in {dep} s, with no project setup questions.</li>
+    <li><a href="{E(PROD)}">{E(PH)}</a> answered 200 from both the home network and the VPS.</li>
+  </ol>
+  <h3>What this adds to the report</h3>
+  <ul>
+    <li><strong>A 60-minute claim window assumes someone is watching.</strong> An unattended agent run loses the work, and a redeploy does not extend it. A longer window, or keeping expired temporary projects claimable for a day, would fix this.</li>
+    <li><strong>Two URLs, one of them a login wall.</strong> The deploy JSON returns <code>url</code> (the per-deployment address) and <code>productionUrl</code>. Without a session the first answered 302 to Vercel sign-in; only the second was public. An agent that shares <code>url</code> shares a login wall.</li>
+    <li><strong>The approval screen is clear.</strong> It shows the code, where the request came from and an explicit <em>Allow Access</em>. It grants the CLI a team's projects; I saw no per-project choice on that screen.</li>
+    <li><strong>The CLI speaks to agents.</strong> Right after login it printed a note asking for a 2FA setup link to be passed to the account owner.</li>
+  </ul>
+</section>
+
 <section class="reveal" id="live">
-  <h2><span class="n">10</span>Where this page lives</h2>
+  <h2><span class="n">11</span>Where this page lives</h2>
   {live}
-  <p>Permanent copy: <a href="{E(site_url)}">{E(site_url)}</a> (GitHub Pages). Source and evidence: <a href="{E(repo_url)}">{E(repo_url)}</a>. Bounty: <a href="{bounty}">{bounty}</a>.</p>
+  <p>Mirror: <a href="{E(site_url)}">{E(site_url)}</a> (GitHub Pages). Source and evidence: <a href="{E(repo_url)}">{E(repo_url)}</a>. Bounty: <a href="{bounty}">{bounty}</a>.</p>
 </section>
 """
 
@@ -249,12 +267,12 @@ footer = (f'Generated {dt.date.today().isoformat()} by an AI agent (Claude, Sonn
           f'<a href="{bounty}">poidh bounty #1626</a>. All numbers on this page are computed from the logs in <a href="evidence/steps-home.jsonl">evidence/</a>. '
           f'Source: <a href="{E(repo_url)}">repository</a>.')
 
-nav = [("Verdict", "#verdict"), ("Timeline", "#timeline"), ("Worked", "#worked"), ("Friction", "#friction"), ("Fixes", "#recs")]
+nav = [("Verdict", "#verdict"), ("Timeline", "#timeline"), ("Worked", "#worked"), ("Friction", "#friction"), ("Fixes", "#recs"), ("Update", "#after")]
 html_out = K.page(title="Vercel from zero, by an agent: an honest log (poidh #1626)",
                   desc="A Claude agent onboards to Vercel with no account, token or project, deploys a site and reports every command, failure and timing. Bounty #1626 on poidh.",
-                  canonical=site_url, og_url=site_url + "og.png", body=body, nav=nav, site_name="Vercel from zero", footer=footer)
+                  canonical=PROD, og_url=PROD + "og.png", body=body, nav=nav, site_name="Vercel from zero", footer=footer)
 (OUT / "index.html").write_text(html_out)
-(OUT / "style.css").write_text(K.css(PALETTE))
+(OUT / "style.css").write_text(K.css(PALETTE) + "\nth{white-space:nowrap}\n")
 (OUT / "app.js").write_text(K.APP_JS)
 (OUT / ".nojekyll").write_text("")
 print("built", len(html_out), "bytes;", n_cmds, "steps;", n_fail, "failed; lost", round(lost), "s; vps", round(vps_cmd, 1), "s; wall", mmss(wall))
