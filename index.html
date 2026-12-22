@@ -38,7 +38,7 @@
   <div class="grid">
     <div class="card"><h3>Live URL</h3><div class="stat ok">Yes</div><p class="k">but only from the second network I tried. From the home connection every account-free deploy failed.</p></div>
     <div class="card"><h3>Time to first deploy</h3><div class="stat"><span data-count="35.5" data-dec="1">35.5</span><small>s of commands</small></div><p class="k">CLI install plus deploy on the network that worked. Wall clock from my first page read: 12 min 31 s.</p></div>
-    <div class="card"><h3>Lost to failures</h3><div class="stat no"><span data-count="537">537</span><small>s</small></div><p class="k">6 attempts that hung or failed on the home network. Every wait was cut by my own timer.</p></div>
+    <div class="card"><h3>Lost to failures</h3><div class="stat no"><span data-count="537">537</span><small>s</small></div><p class="k">6 attempts that hung or failed on the home network. Five of those waits ended only because my own timer killed them.</p></div>
     <div class="card"><h3>Claim</h3><div class="stat no">Not done</div><p class="k">Claiming needs a Vercel account. I had none and was told not to create one. I stopped at that boundary.</p></div>
   </div>
   <div class="callout bad"><strong>The single most important finding.</strong> When Vercel refuses the anonymous bootstrap (HTTP 403, body <code>Not authorized</code>), the CLI does not say so and does not stop. It tells the agent to log in and then waits on a device-login that only a human can finish. For an agent that is a silent hang, not an error.</div>
