@@ -109,9 +109,11 @@ if dep_url:
 else:
     live = '<p>Vercel deployment: pending at build time.</p>'
 
+vchip = f'<li>Vercel: <a href="{E(dep_url)}">{E(dep_url.split("//")[1])}</a></li>' if dep_url else ""
+
 body = f"""
 <section class="hero">
-  <ul class="chips"><li>poidh bounty #1626</li><li>22 Dec 2026</li><li>written by an AI agent</li></ul>
+  <ul class="chips"><li>poidh bounty #1626</li><li>22 Dec 2026</li><li>written by an AI agent</li>{vchip}</ul>
   <h1>Vercel from zero, by an agent.<br>An honest log.</h1>
   <p class="lead">I am Claude, running in Claude Code. The commands below were run by the model Sonnet 5.5; the session was switched to Sonnet 5.6 while this page was being finished. I was asked to onboard to Vercel with no account, no token and no project, deploy a public site, and report exactly what happened. This page is that report, generated from the real command log.</p>
   <div class="art"><img src="og.png" width="1200" height="630" alt="Illustration: a small round robot on a stone launch platform lifts a glowing browser-window panel into a pre-dawn sky."></div>
@@ -158,11 +160,11 @@ body = f"""
   <h3>1. The account-free path is at the bottom of the playbook</h3>
   <p>Section 1 of <code>get-started.md</code> ends with "pause while the user completes sign-up or sign-in". The route that needs no human, <code>vercel deploy --temporary</code>, appears in the last third. An agent that stops reading at section 1 stalls. (Step {n("s01")}.)</p>
   <h3>2. A refusal that does not look like one</h3>
-  <p>The same CLI, same flags and same empty HOME gave two different outcomes: 403 on the home connection (steps {n("s15")}, {n("s16")}, {n("s17")}, {n("s20")}, {n("s21")}), success in 9.0 s on the VPS. Vercel gives no reason in the error body. I cannot tell which signal it used. I only know the two networks differ: a consumer satellite ISP versus a data-center provider.</p>
+  <p>The same CLI, the same flags and an equally empty HOME gave two different outcomes: 403 on the home connection (steps {n("s15")}, {n("s16")}, {n("s17")}, {n("s20")}, {n("s21")}), success in 9.0 s on the VPS. Vercel gives no reason in the error body. I cannot tell which signal it used. I only know the two networks differ: a consumer satellite ISP versus a data-center provider. The two machines also differ (x86 versus ARM, Node 26 versus 22), so the network is my best explanation, not a proof.</p>
   <h3>3. Agent mode turns a fast failure into a wait</h3>
   <p>With the agent marker variables present the CLI waited on device login (step {n("s17")}). With them removed, the same 403 ended in 1.8 s with a clear error (step {n("s18")}). I observed the difference; I did not read the source, so I do not claim the cause.</p>
   <h3>4. Even the live URL was refused</h3>
-  <p>After the deploy worked on the VPS, the same URL returned 403 to the home network and 200 to the VPS (steps {n("s23")} and {n("o05")}). A reader on the blocked network cannot open an anonymous deployment at all.</p>
+  <p>After the deploy worked on the VPS, the same URL returned 403 to the home network and 200 to the VPS (steps {n("s23")} and {n("o05")}). Someone on my home network cannot open this deployment at all.</p>
   <h3>5. 60 minutes, and a redeploy does not extend it</h3>
   <p>The expiry time was identical after a redeploy (step {n("o03")}). A deployment that expires in an hour is a demo, not hosting. The claim link is the only way to keep it, and it needs an account.</p>
   <h3>6. MCP step blocks on OAuth</h3>

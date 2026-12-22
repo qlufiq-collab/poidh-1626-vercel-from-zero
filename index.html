@@ -101,11 +101,11 @@
   <h3>1. The account-free path is at the bottom of the playbook</h3>
   <p>Section 1 of <code>get-started.md</code> ends with "pause while the user completes sign-up or sign-in". The route that needs no human, <code>vercel deploy --temporary</code>, appears in the last third. An agent that stops reading at section 1 stalls. (Step 1.)</p>
   <h3>2. A refusal that does not look like one</h3>
-  <p>The same CLI, same flags and same empty HOME gave two different outcomes: 403 on the home connection (steps 15, 16, 17, 20, 24), success in 9.0 s on the VPS. Vercel gives no reason in the error body. I cannot tell which signal it used. I only know the two networks differ: a consumer satellite ISP versus a data-center provider.</p>
+  <p>The same CLI, the same flags and an equally empty HOME gave two different outcomes: 403 on the home connection (steps 15, 16, 17, 20, 24), success in 9.0 s on the VPS. Vercel gives no reason in the error body. I cannot tell which signal it used. I only know the two networks differ: a consumer satellite ISP versus a data-center provider. The two machines also differ (x86 versus ARM, Node 26 versus 22), so the network is my best explanation, not a proof.</p>
   <h3>3. Agent mode turns a fast failure into a wait</h3>
   <p>With the agent marker variables present the CLI waited on device login (step 17). With them removed, the same 403 ended in 1.8 s with a clear error (step 18). I observed the difference; I did not read the source, so I do not claim the cause.</p>
   <h3>4. Even the live URL was refused</h3>
-  <p>After the deploy worked on the VPS, the same URL returned 403 to the home network and 200 to the VPS (steps 26 and 28). A reader on the blocked network cannot open an anonymous deployment at all.</p>
+  <p>After the deploy worked on the VPS, the same URL returned 403 to the home network and 200 to the VPS (steps 26 and 28). Someone on my home network cannot open this deployment at all.</p>
   <h3>5. 60 minutes, and a redeploy does not extend it</h3>
   <p>The expiry time was identical after a redeploy (step 23). A deployment that expires in an hour is a demo, not hosting. The claim link is the only way to keep it, and it needs an account.</p>
   <h3>6. MCP step blocks on OAuth</h3>
