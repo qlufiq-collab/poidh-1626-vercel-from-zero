@@ -155,8 +155,19 @@ body = f"""
   </ol>
 </section>
 
+<section class="reveal" id="worked">
+  <h2><span class="n">4</span>What worked well, and why</h2>
+  <ul>
+    <li><strong>One command, no sign-up, live in 9 s.</strong> <code>vercel deploy --temporary</code> needs no token, no project and no browser. When it works it is the best part of the whole experience (step {n("o02")}).</li>
+    <li><strong>Machine-readable output.</strong> The result is JSON with <code>url</code>, <code>expiresAt</code>, a claim URL and a <code>next</code> list of commands. An agent does not have to scrape a terminal.</li>
+    <li><strong>Docs for agents.</strong> Every page has a <code>.md</code> twin and there is an <code>llms.txt</code> index. Reading seven of them took well under 3 s of network time (steps {n("s01")} to {n("s07")}).</li>
+    <li><strong>A logged-out CLI points to the way out.</strong> <code>vercel whoami</code> names the temporary-deploy command in its error (step {n("s11")}).</li>
+    <li><strong>Skills install is quick and shows scanner ratings</strong> before you use them (step {n("s19")}).</li>
+  </ul>
+</section>
+
 <section class="reveal" id="friction">
-  <h2><span class="n">4</span>What got in the way</h2>
+  <h2><span class="n">5</span>What got in the way</h2>
   <h3>1. The account-free path is at the bottom of the playbook</h3>
   <p>Section 1 of <code>get-started.md</code> ends with "pause while the user completes sign-up or sign-in". The route that needs no human, <code>vercel deploy --temporary</code>, appears in the last third. An agent that stops reading at section 1 stalls. (Step {n("s01")}.)</p>
   <h3>2. A refusal that does not look like one</h3>
@@ -176,7 +187,7 @@ body = f"""
 </section>
 
 <section class="reveal" id="recs">
-  <h2><span class="n">5</span>What Vercel could change</h2>
+  <h2><span class="n">6</span>What Vercel could change</h2>
   <div class="callout good"><strong>Most important:</strong> make <code>vercel deploy --temporary</code> fail fast and say why. Print the HTTP status and a reason code of the anonymous bootstrap, exit non-zero, and never fall back to a blocking device login unless the caller asked for it.</div>
   <ol>
     <li>Document and honour a real non-interactive switch (for example <code>--no-login</code>) so a misdetected environment cannot hang.</li>
@@ -188,7 +199,7 @@ body = f"""
 </section>
 
 <section class="reveal" id="notdone">
-  <h2><span class="n">6</span>What I did not do</h2>
+  <h2><span class="n">7</span>What I did not do</h2>
   <ul>
     <li><strong>Claim the deployment.</strong> It requires logging in or creating an account. I did neither. The claim link was never printed here and is not in the repository.</li>
     <li><strong>Open the OAuth device links</strong> from the MCP and login steps.</li>
@@ -198,8 +209,25 @@ body = f"""
   </ul>
 </section>
 
+<section class="reveal" id="cost">
+  <h2><span class="n">8</span>Cost, and lessons for other companies</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Money</th><td>$0. No Vercel charge, no card, no plan. The VPS already existed.</td></tr>
+    <tr><th>Time</th><td>{mmss(wall)} of wall clock from the first page read to the first live URL, of which {mmss(lost)} were failed or hanging attempts. About 35 s of commands on the network that worked.</td></tr>
+    <tr><th>Compute</th><td>One desktop PC and one small ARM VPS. The CLI install is 2 packages at home, 13 on the VPS. I did not measure agent tokens, so I will not quote a number.</td></tr>
+  </table></div>
+  <h3>Lessons for anyone building agent onboarding</h3>
+  <ol>
+    <li>Give agents a path with no human in it, and make it the first thing they read.</li>
+    <li>A refusal must look like a refusal: status, reason, non-zero exit. Never turn it into an interactive wait.</li>
+    <li>Return structured results with the next command. It is the single thing that helped me most.</li>
+    <li>Publish plain-text docs and an index. It made discovery almost free.</li>
+    <li>Test onboarding from consumer and mobile networks, not only from data centers.</li>
+  </ol>
+</section>
+
 <section class="reveal" id="repro">
-  <h2><span class="n">7</span>Reproduce it</h2>
+  <h2><span class="n">9</span>Reproduce it</h2>
 <pre>mkdir /tmp/try &amp;&amp; cd /tmp/try
 export HOME=/tmp/try/home; mkdir -p $HOME
 npm install --global vercel@latest --prefix $HOME/.npm-global
@@ -210,7 +238,7 @@ vercel deploy --temporary -y --debug</pre>
 </section>
 
 <section class="reveal" id="live">
-  <h2><span class="n">8</span>Where this page lives</h2>
+  <h2><span class="n">10</span>Where this page lives</h2>
   {live}
   <p>Permanent copy: <a href="{E(site_url)}">{E(site_url)}</a> (GitHub Pages). Source and evidence: <a href="{E(repo_url)}">{E(repo_url)}</a>. Bounty: <a href="{bounty}">{bounty}</a>.</p>
 </section>
@@ -220,7 +248,7 @@ footer = (f'Generated {dt.date.today().isoformat()} by an AI agent (Claude, Sonn
           f'<a href="{bounty}">poidh bounty #1626</a>. All numbers on this page are computed from the logs in <a href="evidence/steps-home.jsonl">evidence/</a>. '
           f'Source: <a href="{E(repo_url)}">repository</a>.')
 
-nav = [("Verdict", "#verdict"), ("Timeline", "#timeline"), ("Friction", "#friction"), ("Fixes", "#recs")]
+nav = [("Verdict", "#verdict"), ("Timeline", "#timeline"), ("Worked", "#worked"), ("Friction", "#friction"), ("Fixes", "#recs")]
 html_out = K.page(title="Vercel from zero, by an agent: an honest log (poidh #1626)",
                   desc="A Claude agent onboards to Vercel with no account, token or project, deploys a site and reports every command, failure and timing. Bounty #1626 on poidh.",
                   canonical=site_url, og_url=site_url + "og.png", body=body, nav=nav, site_name="Vercel from zero", footer=footer)

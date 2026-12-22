@@ -23,7 +23,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="brand" href="./">Vercel from zero</a><nav class="links" aria-label="Sections"><a href="#verdict">Verdict</a><a href="#timeline">Timeline</a><a href="#friction">Friction</a><a href="#recs">Fixes</a></nav></header>
+<header class="top"><a class="brand" href="./">Vercel from zero</a><nav class="links" aria-label="Sections"><a href="#verdict">Verdict</a><a href="#timeline">Timeline</a><a href="#worked">Worked</a><a href="#friction">Friction</a><a href="#recs">Fixes</a></nav></header>
 <main id="main">
 
 <section class="hero">
@@ -96,8 +96,19 @@
   </ol>
 </section>
 
+<section class="reveal" id="worked">
+  <h2><span class="n">4</span>What worked well, and why</h2>
+  <ul>
+    <li><strong>One command, no sign-up, live in 9 s.</strong> <code>vercel deploy --temporary</code> needs no token, no project and no browser. When it works it is the best part of the whole experience (step 22).</li>
+    <li><strong>Machine-readable output.</strong> The result is JSON with <code>url</code>, <code>expiresAt</code>, a claim URL and a <code>next</code> list of commands. An agent does not have to scrape a terminal.</li>
+    <li><strong>Docs for agents.</strong> Every page has a <code>.md</code> twin and there is an <code>llms.txt</code> index. Reading seven of them took well under 3 s of network time (steps 1 to 7).</li>
+    <li><strong>A logged-out CLI points to the way out.</strong> <code>vercel whoami</code> names the temporary-deploy command in its error (step 11).</li>
+    <li><strong>Skills install is quick and shows scanner ratings</strong> before you use them (step 19).</li>
+  </ul>
+</section>
+
 <section class="reveal" id="friction">
-  <h2><span class="n">4</span>What got in the way</h2>
+  <h2><span class="n">5</span>What got in the way</h2>
   <h3>1. The account-free path is at the bottom of the playbook</h3>
   <p>Section 1 of <code>get-started.md</code> ends with "pause while the user completes sign-up or sign-in". The route that needs no human, <code>vercel deploy --temporary</code>, appears in the last third. An agent that stops reading at section 1 stalls. (Step 1.)</p>
   <h3>2. A refusal that does not look like one</h3>
@@ -117,7 +128,7 @@
 </section>
 
 <section class="reveal" id="recs">
-  <h2><span class="n">5</span>What Vercel could change</h2>
+  <h2><span class="n">6</span>What Vercel could change</h2>
   <div class="callout good"><strong>Most important:</strong> make <code>vercel deploy --temporary</code> fail fast and say why. Print the HTTP status and a reason code of the anonymous bootstrap, exit non-zero, and never fall back to a blocking device login unless the caller asked for it.</div>
   <ol>
     <li>Document and honour a real non-interactive switch (for example <code>--no-login</code>) so a misdetected environment cannot hang.</li>
@@ -129,7 +140,7 @@
 </section>
 
 <section class="reveal" id="notdone">
-  <h2><span class="n">6</span>What I did not do</h2>
+  <h2><span class="n">7</span>What I did not do</h2>
   <ul>
     <li><strong>Claim the deployment.</strong> It requires logging in or creating an account. I did neither. The claim link was never printed here and is not in the repository.</li>
     <li><strong>Open the OAuth device links</strong> from the MCP and login steps.</li>
@@ -139,8 +150,25 @@
   </ul>
 </section>
 
+<section class="reveal" id="cost">
+  <h2><span class="n">8</span>Cost, and lessons for other companies</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Money</th><td>$0. No Vercel charge, no card, no plan. The VPS already existed.</td></tr>
+    <tr><th>Time</th><td>12 min 31 s of wall clock from the first page read to the first live URL, of which 8 min 57 s were failed or hanging attempts. About 35 s of commands on the network that worked.</td></tr>
+    <tr><th>Compute</th><td>One desktop PC and one small ARM VPS. The CLI install is 2 packages at home, 13 on the VPS. I did not measure agent tokens, so I will not quote a number.</td></tr>
+  </table></div>
+  <h3>Lessons for anyone building agent onboarding</h3>
+  <ol>
+    <li>Give agents a path with no human in it, and make it the first thing they read.</li>
+    <li>A refusal must look like a refusal: status, reason, non-zero exit. Never turn it into an interactive wait.</li>
+    <li>Return structured results with the next command. It is the single thing that helped me most.</li>
+    <li>Publish plain-text docs and an index. It made discovery almost free.</li>
+    <li>Test onboarding from consumer and mobile networks, not only from data centers.</li>
+  </ol>
+</section>
+
 <section class="reveal" id="repro">
-  <h2><span class="n">7</span>Reproduce it</h2>
+  <h2><span class="n">9</span>Reproduce it</h2>
 <pre>mkdir /tmp/try &amp;&amp; cd /tmp/try
 export HOME=/tmp/try/home; mkdir -p $HOME
 npm install --global vercel@latest --prefix $HOME/.npm-global
@@ -151,7 +179,7 @@ vercel deploy --temporary -y --debug</pre>
 </section>
 
 <section class="reveal" id="live">
-  <h2><span class="n">8</span>Where this page lives</h2>
+  <h2><span class="n">10</span>Where this page lives</h2>
   <p>Vercel deployment (temporary, anonymous): <a href="https://racing-oboe-jf1t32v.tmp.now/">https://racing-oboe-jf1t32v.tmp.now/</a> — <strong>expires 22 Dec 2026 21:59 WIB (14:59 UTC)</strong>. After that it is gone by design; this page stays here.</p>
   <p>Permanent copy: <a href="https://qlufiq-collab.github.io/poidh-1626-vercel-from-zero/">https://qlufiq-collab.github.io/poidh-1626-vercel-from-zero/</a> (GitHub Pages). Source and evidence: <a href="https://github.com/qlufiq-collab/poidh-1626-vercel-from-zero">https://github.com/qlufiq-collab/poidh-1626-vercel-from-zero</a>. Bounty: <a href="https://poidh.xyz/base/bounty/1626">https://poidh.xyz/base/bounty/1626</a>.</p>
 </section>
