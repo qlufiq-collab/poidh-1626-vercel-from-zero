@@ -104,12 +104,13 @@ site_url = CFG["site_url"]
 bounty = "https://poidh.xyz/base/bounty/1626"
 
 if dep_url:
-    live = (f'<p>Vercel deployment (temporary, anonymous): <a href="{E(dep_url)}">{E(dep_url)}</a> — '
-            f'<strong>expires {E(dep_exp)}</strong>. After that it is gone by design; this page stays here.</p>')
+    live = (f'<p>Vercel deployment (temporary, anonymous): <code>{E(dep_url.split("//")[1].rstrip("/"))}</code> '
+            f'was live until <strong>{E(dep_exp)}</strong>. It was not claimed into an account, so it has expired '
+            f'and no longer opens. This page is the permanent copy.</p>')
 else:
     live = '<p>Vercel deployment: pending at build time.</p>'
 
-vchip = f'<li>Vercel: <a href="{E(dep_url)}">{E(dep_url.split("//")[1])}</a></li>' if dep_url else ""
+vchip = '<li>Vercel: temporary deploy, expired 22 Dec 21:59 WIB</li>' if dep_url else ""
 
 body = f"""
 <section class="hero">
